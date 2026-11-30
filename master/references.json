@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-01 23:40:47 +0100",
-      "hash" : "c7e6eb945a525f57c3843284e8f66ef4701af02c",
-      "title" : "CI: move the GitHub bots' API code into a shared ghlib.py (#3097)"
+      "date" : "2026-11-28 03:02:02 +0100",
+      "hash" : "9410f4328af630da3f8edd04909bc21461ca757e",
+      "title" : "Doc: remove Google Analytics, only keep GoatCounter"
     }
   },
   "type" : "branch",
