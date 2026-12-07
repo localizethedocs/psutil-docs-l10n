@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-01 23:40:47 +0100",
-      "hash" : "c7e6eb945a525f57c3843284e8f66ef4701af02c",
-      "title" : "CI: move the GitHub bots' API code into a shared ghlib.py (#3097)"
+      "date" : "2026-12-01 14:30:51 +0100",
+      "hash" : "b1b5456c05836e90461a7f8b6bf61c9ee523a764",
+      "title" : "CI: bump astral-sh/setup-uv from 10.0.1 to 10.4.0"
     }
   },
   "type" : "branch",
