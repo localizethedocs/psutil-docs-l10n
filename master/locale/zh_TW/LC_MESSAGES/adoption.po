@@ -309,7 +309,7 @@ msgstr ""
 
 #: ../../../adoption.rst:143
 msgid "`Ansible <https://github.com/ansible/ansible>`__"
-msgstr ""
+msgstr "`Ansible <https://github.com/ansible/ansible>`__"
 
 #: ../../../adoption.rst:144
 msgid "IT automation platform"
@@ -324,7 +324,7 @@ msgstr ""
 
 #: ../../../adoption.rst:147
 msgid "`Apache Airflow <https://github.com/apache/airflow>`__"
-msgstr ""
+msgstr "`Apache Airflow <https://github.com/apache/airflow>`__"
 
 #: ../../../adoption.rst:148
 msgid "Workflow orchestration platform"
@@ -339,7 +339,7 @@ msgstr ""
 
 #: ../../../adoption.rst:151
 msgid "`Sentry <https://github.com/getsentry/sentry>`__"
-msgstr ""
+msgstr "`Sentry <https://github.com/getsentry/sentry>`__"
 
 #: ../../../adoption.rst:152
 msgid "Error tracking and performance monitoring"
@@ -353,7 +353,7 @@ msgstr ""
 
 #: ../../../adoption.rst:155
 msgid "`Celery <https://github.com/celery/celery>`__"
-msgstr ""
+msgstr "`Celery <https://github.com/celery/celery>`__"
 
 #: ../../../adoption.rst:156
 msgid "Distributed task queue"
