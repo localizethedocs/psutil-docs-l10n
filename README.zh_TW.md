@@ -69,7 +69,7 @@
 
 <p></p>
 
-The goal of this project is to translate _The Psutil Documentation_ into multiple languages. 翻譯是在 Crowdin 平臺上進行貢獻，然後會自動與 GitHub 儲存庫進行同步，並且可以在 GitHub Pages 上進行預覽。
+該專案的目標是將《Psutil 文件》翻譯為多種語言。翻譯是在 Crowdin 平臺上進行貢獻，然後會自動與 GitHub 儲存庫進行同步，並且可以在 GitHub Pages 上進行預覽。
 
 > [!NOTE]
 > The translation is <strong>unofficial</strong> and <strong>community-driven</strong>. If you find any inaccuracies, always refer to the <a href="https://psutil.io/">official documentation</a> or the <a href="https://github.com/giampaolo/psutil">source repository</a> of the upstream project for the most reliable information.
@@ -421,9 +421,9 @@ This project is currently maintained by:
 
 <ul>
   <li>在 GitHub 或其他鏡像儲存庫上收藏這個專案。</li>
-  <li>Submit issues on <a href="https://github.com/localizethedocs/psutil-docs-l10n/issues">GitHub</a> if you found any bug.</li>
-  <li>Submit pull requests on <a href="https://github.com/localizethedocs/psutil-docs-l10n/pulls">GitHub</a> if you know how to fix the bug.</li>
-  <li>Contribute your translations on <a href="https://localizethedocs.crowdin.com/psutil-docs-l10n">Crowdin</a>.</li>
+  <li>如果您發現任何臭蟲，請在 <a href="https://github.com/localizethedocs/psutil-docs-l10n/issues">GitHub</a> 上提交議題。</li>
+  <li>如果您知道如何修正臭蟲，請在 <a href="https://github.com/localizethedocs/psutil-docs-l10n/pulls">GitHub</a> 上提交拉取請求。</li>
+  <li>在 <a href="https://localizethedocs.crowdin.com/psutil-docs-l10n">Crowdin</a> 上貢獻您的翻譯。</li>
   <li>如果您喜歡這種在地化專案，請考慮成為<a href="#financial-sponsors">贊助者</a>。</li>
 </ul>
 
