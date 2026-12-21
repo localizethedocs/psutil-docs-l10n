@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-01 23:40:47 +0100",
-      "hash" : "c7e6eb945a525f57c3843284e8f66ef4701af02c",
-      "title" : "CI: move the GitHub bots' API code into a shared ghlib.py (#3097)"
+      "date" : "2026-12-13 11:12:28 +0100",
+      "hash" : "6cd3813ef66d6f71b7cad24f8d2a731b5a2ee50c",
+      "title" : "Ruff: enable B007, drop dead ignores, fix stray % in example scripts"
     }
   },
   "type" : "branch",
