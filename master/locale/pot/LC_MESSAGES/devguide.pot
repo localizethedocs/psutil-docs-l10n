@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psutil 8.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-12 07:48+0000\n"
+"POT-Creation-Date: 2026-12-21 18:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -56,13 +56,13 @@ msgstr ""
 
 #: ../../../devguide.rst:24
 msgid ""
-"On macOS, AIX and Windows there's no such target, see :ref:"
-"`install_from_source`. Then, everywhere:"
+"On macOS, AIX and Windows there's no such target, "
+"see :ref:`install_from_source`. Then, everywhere:"
 msgstr ""
 
 #: ../../../devguide.rst:27
 msgid ""
-"make install-pydeps-dev    # python development deps (linters, etc)\n"
+"make venv                  # create .venv, install all python deps\n"
 "make build                 # compile the C extension in place\n"
 "make test"
 msgstr ""
@@ -70,84 +70,72 @@ msgstr ""
 #: ../../../devguide.rst:33
 msgid ""
 "``make`` (via the :src:`Makefile`) is used for building, testing and general "
-"development tasks, including on Windows (see below):"
+"development tasks, including on Windows (see below). It requires GNU make, "
+"which on BSD is ``gmake``:"
 msgstr ""
 
-#: ../../../devguide.rst:36
+#: ../../../devguide.rst:37
 msgid ""
 "make clean\n"
-"make test\n"
 "make test-parallel\n"
 "make test-memleaks\n"
 "make coverage\n"
 "make lint-all\n"
 "make fix-all\n"
-"make uninstall\n"
 "make help"
 msgstr ""
 
-#: ../../../devguide.rst:48
+#: ../../../devguide.rst:47
 msgid "To run a specific test:"
 msgstr ""
 
-#: ../../../devguide.rst:50
+#: ../../../devguide.rst:49
 msgid "make test ARGS=tests/test_system.py"
 msgstr ""
 
-#: ../../../devguide.rst:54
+#: ../../../devguide.rst:53
 msgid ""
-"``make build`` compiles the extension in place, so you can import psutil "
-"straight from the repo. No need to install it."
+"``make`` targets run Python from a virtualenv (``.venv`` in the root "
+"directory), which ``make venv`` creates. There's no need to activate it. To "
+"install only some of the deps use ``GROUP``, e.g. ``make venv GROUP=test``."
 msgstr ""
 
 #: ../../../devguide.rst:57
 msgid ""
-"Don't use ``sudo``, except for the ``install-sysdeps-*`` targets, which "
-"invoke it themselves when needed."
+"To target a specific Python version pass ``PYTHON`` when the virtualenv is "
+"created. In order to switch to another version remove ``.venv`` first:"
 msgstr ""
 
 #: ../../../devguide.rst:60
 msgid ""
-"To target a specific Python version, pass ``PYTHON`` to every step, so that "
-"the extension is built by the same interpreter that runs the tests:"
+"rm -rf .venv\n"
+"make venv PYTHON=python3.13\n"
+"make build\n"
+"make test"
 msgstr ""
 
-#: ../../../devguide.rst:63
-msgid ""
-"make install-pydeps-dev PYTHON=python3.13\n"
-"make build PYTHON=python3.13\n"
-"make test PYTHON=python3.13"
-msgstr ""
-
-#: ../../../devguide.rst:70
+#: ../../../devguide.rst:68
 msgid "Windows"
 msgstr ""
 
-#: ../../../devguide.rst:72
+#: ../../../devguide.rst:70
 msgid "The recommended way to develop on Windows is to use ``make``."
 msgstr ""
 
-#: ../../../devguide.rst:73
+#: ../../../devguide.rst:71
 msgid ""
 "For the build tools, Git Bash and GNU Make setup see :ref:`install_windows`."
 msgstr ""
 
-#: ../../../devguide.rst:74
-msgid "Once inside a Git Bash shell, run:"
+#: ../../../devguide.rst:72
+msgid "Once inside a Git Bash shell, the steps are the same as above."
 msgstr ""
 
-#: ../../../devguide.rst:76
-msgid ""
-"make install-pydeps-dev\n"
-"make build\n"
-"make test-parallel"
-msgstr ""
-
-#: ../../../devguide.rst:85
+#: ../../../devguide.rst:77
 msgid "Debug mode"
 msgstr ""
 
-#: ../../../devguide.rst:87
+#: ../../../devguide.rst:79
 msgid ""
 "If you need to debug unusual situations or report a bug, you can enable "
 "debug mode via the :envvar:`PSUTIL_DEBUG` environment variable. In this "
@@ -157,69 +145,69 @@ msgid ""
 "in UNIX (or on Windows + Bash):"
 msgstr ""
 
-#: ../../../devguide.rst:94
+#: ../../../devguide.rst:86
 msgid ""
 "$ PSUTIL_DEBUG=1 python3 test_script.py\n"
 "psutil-debug [psutil/_psutil_linux.c:150]> setmntent() failed (ignored)"
 msgstr ""
 
-#: ../../../devguide.rst:99
+#: ../../../devguide.rst:91
 msgid "On Windows using cmd.exe:"
 msgstr ""
 
-#: ../../../devguide.rst:101
+#: ../../../devguide.rst:93
 msgid ""
 "set PSUTIL_DEBUG=1 && python.exe test_script.py\n"
 "psutil-debug [psutil/arch/windows/proc.c:56]> ReadProcessMemory -> "
 "ERROR_NOACCESS (ignored)"
 msgstr ""
 
-#: ../../../devguide.rst:107
+#: ../../../devguide.rst:99
 msgid "Coding style"
 msgstr ""
 
-#: ../../../devguide.rst:109
+#: ../../../devguide.rst:101
 msgid ""
 "All style and formatting checks are enforced locally on each ``git commit`` "
 "and via a GitHub Actions pipeline."
 msgstr ""
 
-#: ../../../devguide.rst:112
+#: ../../../devguide.rst:104
 msgid ""
-"Python: follows `PEP-8`_, formatted and linted with ``black`` and ``ruff``."
+"Python: follows :pep:`8`, formatted and linted with ``black`` and ``ruff``."
 msgstr ""
 
-#: ../../../devguide.rst:113
-msgid "C: generally follows `PEP-7`_, formatted with ``clang-format``."
+#: ../../../devguide.rst:105
+msgid "C: generally follows :pep:`7`, formatted with ``clang-format``."
 msgstr ""
 
-#: ../../../devguide.rst:114
+#: ../../../devguide.rst:106
 msgid ""
 "Other files (``.rst``, ``.toml``, ``.md``, ``.yml``): validated by linters."
 msgstr ""
 
-#: ../../../devguide.rst:116
+#: ../../../devguide.rst:108
 msgid "The pipeline re-runs all checks for consistency (``make lint-all``)."
 msgstr ""
 
-#: ../../../devguide.rst:118
+#: ../../../devguide.rst:110
 msgid ""
 "Run ``make fix-all`` before committing; it usually fixes Python issues (via "
 "``black`` and ``ruff``) and C issues (via ``clang-format``)."
 msgstr ""
 
-#: ../../../devguide.rst:122
+#: ../../../devguide.rst:114
 msgid "Code organization"
 msgstr ""
 
-#: ../../../devguide.rst:124
+#: ../../../devguide.rst:116
 msgid ""
 "Not every API reaches C: many are implemented in python alone (on Linux, by "
 "parsing ``/proc``). For those that do, a call travels down through the "
 "platform-specific layers. Linux is used here as an example:"
 msgstr ""
 
-#: ../../../devguide.rst:128
+#: ../../../devguide.rst:120
 msgid ""
 "import psutil\n"
 "     │\n"
@@ -238,11 +226,11 @@ msgid ""
 "                            + arch/all/*.c     shared by everything"
 msgstr ""
 
-#: ../../../devguide.rst:146
+#: ../../../devguide.rst:138
 msgid "Where things live:"
 msgstr ""
 
-#: ../../../devguide.rst:148
+#: ../../../devguide.rst:140
 msgid ""
 "psutil/__init__.py                   # Public API (\"import psutil\")\n"
 "psutil/_common.py                    # Generic utilities\n"
@@ -260,125 +248,125 @@ msgid ""
 "tests/test_{platform}.py             # OS-specific tests"
 msgstr ""
 
-#: ../../../devguide.rst:165
+#: ../../../devguide.rst:157
 msgid "Adding a new API"
 msgstr ""
 
-#: ../../../devguide.rst:167
+#: ../../../devguide.rst:159
 msgid "Define the public API in :src:`psutil/__init__.py`."
 msgstr ""
 
-#: ../../../devguide.rst:168
+#: ../../../devguide.rst:160
 msgid ""
-"Implement it for each applicable platform in ``psutil/_ps{platform}.py`` (e."
-"g. :src:`psutil/_pslinux.py`)."
+"Implement it for each applicable platform in ``psutil/_ps{platform}.py`` "
+"(e.g. :src:`psutil/_pslinux.py`)."
 msgstr ""
 
-#: ../../../devguide.rst:170
+#: ../../../devguide.rst:162
 msgid "If needed, add C code in ``psutil/arch/{platform}/file.c``."
 msgstr ""
 
-#: ../../../devguide.rst:171
+#: ../../../devguide.rst:163
 msgid ""
 "Add a generic test in :src:`tests/test_system.py` or :src:`tests/"
 "test_process.py`."
 msgstr ""
 
-#: ../../../devguide.rst:173
+#: ../../../devguide.rst:165
 msgid "Add a platform-specific test in ``tests/test_{platform}.py``."
 msgstr ""
 
-#: ../../../devguide.rst:174
+#: ../../../devguide.rst:166
 msgid "Update :src:`docs/api.rst`."
 msgstr ""
 
-#: ../../../devguide.rst:175
+#: ../../../devguide.rst:167
 msgid "Open a pull request."
 msgstr ""
 
-#: ../../../devguide.rst:178
+#: ../../../devguide.rst:170
 msgid "Make a pull request"
 msgstr ""
 
-#: ../../../devguide.rst:180
+#: ../../../devguide.rst:172
 msgid "Fork psutil on GitHub."
 msgstr ""
 
-#: ../../../devguide.rst:181
+#: ../../../devguide.rst:173
 msgid "Clone your fork: ``git clone git@github.com:YOUR-USERNAME/psutil.git``"
 msgstr ""
 
-#: ../../../devguide.rst:182
+#: ../../../devguide.rst:174
 msgid "Create a branch: ``git checkout -b new-feature``"
 msgstr ""
 
-#: ../../../devguide.rst:183
+#: ../../../devguide.rst:175
 msgid ""
 "Stage and commit: ``git add <files>`` then ``git commit -m 'Add some "
 "feature'``"
 msgstr ""
 
-#: ../../../devguide.rst:185
+#: ../../../devguide.rst:177
 msgid "Push: ``git push origin new-feature``"
 msgstr ""
 
-#: ../../../devguide.rst:186
+#: ../../../devguide.rst:178
 msgid "Open a pull request (see :src:`CONTRIBUTING.md`)."
 msgstr ""
 
-#: ../../../devguide.rst:189
+#: ../../../devguide.rst:181
 msgid "Continuous integration"
 msgstr ""
 
-#: ../../../devguide.rst:191
+#: ../../../devguide.rst:183
 msgid ""
 "Tests run automatically on pull requests and on relevant pushes, covering "
 "all regularly tested platforms except AIX. See `.github/workflows <https://"
 "github.com/giampaolo/psutil/tree/master/.github/workflows>`_."
 msgstr ""
 
-#: ../../../devguide.rst:196
+#: ../../../devguide.rst:188
 msgid "Documentation"
 msgstr ""
 
-#: ../../../devguide.rst:198
+#: ../../../devguide.rst:190
 msgid "Source is in the :src:`docs/ <docs/>` directory."
 msgstr ""
 
-#: ../../../devguide.rst:199
+#: ../../../devguide.rst:191
 msgid "To build HTML:"
 msgstr ""
 
-#: ../../../devguide.rst:201
+#: ../../../devguide.rst:193
 msgid ""
-"make install-pydeps-docs\n"
+"make venv\n"
 "cd docs/\n"
 "make html"
 msgstr ""
 
-#: ../../../devguide.rst:207
+#: ../../../devguide.rst:199
 msgid ""
 "The documentation is hosted at https://psutil.io. It's a single version, "
 "rebuilt and deployed automatically on every push to ``master``."
 msgstr ""
 
-#: ../../../devguide.rst:211
+#: ../../../devguide.rst:203
 msgid "Releases"
 msgstr ""
 
-#: ../../../devguide.rst:213
+#: ../../../devguide.rst:205
 msgid "For project maintainers:"
 msgstr ""
 
-#: ../../../devguide.rst:215
+#: ../../../devguide.rst:207
 msgid "Releases are uploaded to `PyPI`_ via ``make release``."
 msgstr ""
 
-#: ../../../devguide.rst:216
+#: ../../../devguide.rst:208
 msgid "Git tags use the ``vX.Y.Z`` format (e.g. ``v7.2.2``)."
 msgstr ""
 
-#: ../../../devguide.rst:217
+#: ../../../devguide.rst:209
 msgid ""
 "The version string is defined in :src:`psutil/__init__.py` (``__version__``)."
 msgstr ""
